@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Parthvi ❤️</title>
+
+<style>
+body{
+  margin:0;
+  background:#000;
+  color:white;
+  font-family: 'Courier New', monospace;
+  overflow-x:hidden;
+  text-align:center;
+}
+h1{
+  margin-top:40px;
+  color:#ff4d6d;
+}
+button{
+  padding:12px 20px;
+  border:none;
+  border-radius:25px;
+  font-size:16px;
+  margin:15px;
+  cursor:pointer;
+}
+#loveBtn{background:#ff4d6d;color:white;}
+#wishBtn{background:#ffd166;color:black;}
+.hidden{display:none;}
+#wishes p{
+  animation: fadeIn 1s ease forwards;
+  margin:10px;
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.heart{
+  position:fixed;
+  color:#ff4d6d;
+  font-size:20px;
+  animation: float 5s linear infinite;
+}
+@keyframes float{
+  from{bottom:-10%;opacity:1;}
+  to{bottom:110%;opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="type"></h1>
+
+<button id="loveBtn" class="hidden" onclick="alert('I LOVE YOU ❤️')">
+💖 Click Here
+</button>
+
+<br>
+
+<button id="wishBtn" class="hidden" onclick="showWishes()">
+💌 Read My Wishes
+</button>
+
+<div id="wishes" class="hidden"></div>
+
+<script>
+/* TYPEWRITER */
+let text = "Happy Birthday Parthvi ❤️";
+let i=0;
+let typeEl=document.getElementById("type");
+let typing=setInterval(()=>{
+  typeEl.innerHTML+=text.charAt(i);
+  i++;
+  if(i==text.length){
+    clearInterval(typing);
+    document.getElementById("loveBtn").classList.remove("hidden");
+    document.getElementById("wishBtn").classList.remove("hidden");
+  }
+},100);
+
+/* WISHES */
+let messages=[
+"🎂 Happy Birthday to the girl who makes my heart smile every day.",
+"🫶 You are my favorite feeling, my forever.",
+"💞 Happy Birthday my princess.",
+"😘 Even if I’m far, my love is hugging you.",
+"🌸 You make my life brighter.",
+"💗 God knew what He was doing when He gave me you.",
+"🧸 You’re my safe place, my home.",
+"💋 All my kisses are for you today."
+];
+
+function showWishes(){
+  let box=document.getElementById("wishes");
+  box.classList.remove("hidden");
+  let index=0;
+  let interval=setInterval(()=>{
+    if(index<messages.length){
+      let p=document.createElement("p");
+      p.innerText=messages[index];
+      box.appendChild(p);
+      index++;
+    }else{
+      clearInterval(interval);
+    }
+  },1000);
+}
+
+/* HEARTS */
+setInterval(()=>{
+  let heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),5000);
+},300);
+</script>
+
+</body>
+</html>
